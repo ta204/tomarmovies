@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tomar Movies - फिल्में खोजें, ट्रेलर देखें और वैध स्ट्रीमिंग विकल्प जानें।">
+<title>Tomar Movies | Discover Movies</title>
+<style>
+:root{--bg:#090b10;--panel:#141923;--muted:#a8b0bf;--red:#ef3340;--white:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b10ee;border-bottom:1px solid #242a35;backdrop-filter:blur(12px)}
+.nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}.logo span{color:var(--red)}
+nav a{color:#d9deea;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{max-width:1100px;margin:28px auto 22px;padding:42px 24px;border-radius:20px;background:linear-gradient(110deg,#241018,#111827 65%,#171b28);border:1px solid #34303a}
+.tag{color:#ff6872;font-size:12px;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,54px);margin:12px 0}.hero p{color:#c4cad5;max-width:580px;line-height:1.6}
+.searchrow{display:flex;gap:10px;max-width:620px;margin-top:22px}.searchrow input{flex:1;min-width:0;padding:14px 16px;border-radius:10px;border:1px solid #414958;background:#090d15;color:white;font-size:15px}
+button,.btn{border:0;border-radius:10px;background:var(--red);color:white;padding:13px 17px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+main{max-width:1100px;margin:auto;padding:0 20px 50px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.sectionhead h2{font-size:21px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{background:#1a202c;color:#dce1eb;border:1px solid #303949;padding:9px 13px;border-radius:30px}.filter.active{background:var(--red);border-color:var(--red);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:var(--panel);border:1px solid #242c39;border-radius:14px;overflow:hidden}.poster{height:190px;display:flex;align-items:end;padding:14px;background:linear-gradient(145deg,#54202b,#18253d 58%,#10141d);position:relative}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b11aa,transparent 70%)}.poster span{z-index:1;font-size:12px;color:#fff;background:#080b11aa;padding:6px 9px;border-radius:20px}
+.info{padding:13px}.info h3{margin:0 0 6px;font-size:16px}.meta{font-size:12px;color:var(--muted);margin-bottom:12px}.info a{font-size:13px}
+.note{margin:28px 0;padding:16px;border:1px solid #384254;background:#111722;border-radius:12px;color:#c4cad5;line-height:1.6;font-size:13px}
+footer{text-align:center;padding:25px;color:#8f98a8;border-top:1px solid #242a35;font-size:13px}
+.empty{display:none;color:var(--muted);padding:24px 0}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:8px;font-size:12px}.poster{height:165px}}
+@media(max-width:430px){.nav{padding:14px}.logo{font-size:19px}nav a{font-size:11px}.hero{margin:16px 12px;padding:28px 18px}.searchrow{flex-direction:column}main{padding:0 12px 35px}.grid{gap:10px}.poster{height:145px}.info{padding:10px}.info h3{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">TOMAR <span>MOVIES</span></div><nav><a href="#home">होम</a><a href="#movies">फिल्में</a><a href="#about">हमारे बारे में</a></nav></div></header>
+<section class="hero" id="home">
+  <div class="tag">DISCOVER • WATCH • ENJOY</div>
+  <h1>अपनी अगली पसंदीदा<br>फिल्म खोजें।</h1>
+  <p>नई फिल्मों की जानकारी, ट्रेलर और उन्हें कानूनी रूप से देखने के विकल्प एक ही जगह पर।</p>
+  <div class="searchrow"><input id="search" type="search" placeholder="फिल्म का नाम खोजें..." aria-label="फिल्म खोजें"><button onclick="filterMovies()">खोजें</button></div>
+</section>
+<main id="movies">
+  <div class="sectionhead"><h2>लोकप्रिय फिल्में</h2><span style="color:#9da7b8;font-size:12px">DEMO COLLECTION</span></div>
+  <div class="filters">
+    <button class="filter active" data-cat="all">सभी</button><button class="filter" data-cat="Bollywood">बॉलीवुड</button><button class="filter" data-cat="Hollywood">हॉलीवुड</button><button class="filter" data-cat="South">साउथ</button>
+  </div>
+  <div class="grid" id="grid">
+    <article class="card" data-title="स्वतंत्रता की कहानी" data-cat="Bollywood"><div class="poster"><span>हिंदी • ड्रामा</span></div><div class="info"><h3>स्वतंत्रता की कहानी</h3><div class="meta">ड्रामा · 2025 · जानकारी डेमो</div><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=official+hindi+movie+trailer">आधिकारिक ट्रेलर खोजें</a></div></article>
+    <article class="card" data-title="द स्पेस मिशन" data-cat="Hollywood"><div class="poster" style="background:linear-gradient(145deg,#102d4b,#252044,#11141d)"><span>English • Sci-Fi</span></div><div class="info"><h3>द स्पेस मिशन</h3><div class="meta">Sci-Fi · Demo listing</div><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=official+hollywood+movie+trailer">आधिकारिक ट्रेलर खोजें</a></div></article>
+    <article class="card" data-title="वीर योद्धा" data-cat="South"><div class="poster" style="background:linear-gradient(145deg,#63321c,#39202c,#11141d)"><span>South • Action</span></div><div class="info"><h3>वीर योद्धा</h3><div class="meta">Action · Demo listing</div><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=official+south+indian+movie+trailer">आधिकारिक ट्रेलर खोजें</a></div></article>
+    <article class="card" data-title="जंगल का रहस्य" data-cat="Bollywood"><div class="poster" style="background:linear-gradient(145deg,#174b37,#263b36,#11141d)"><span>हिंदी • Thriller</span></div><div class="info"><h3>जंगल का रहस्य</h3><div class="meta">Thriller · Demo listing</div><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=official+thriller+movie+trailer">आधिकारिक ट्रेलर खोजें</a></div></article>
+  </div>
+  <p class="empty" id="empty">इस नाम की फिल्म नहीं मिली। दूसरा नाम खोजें।</p>
+  <div class="note" id="about"><b>कानूनी जानकारी:</b> यह शुरुआती डेमो वेबसाइट है। इसमें दिखाई गई फिल्में उदाहरण के लिए हैं, वास्तविक फिल्म कैटलॉग नहीं। पूरी फिल्म तभी जोड़ें जब आपके पास उसके वितरण/स्ट्रीमिंग अधिकार हों। आधिकारिक ट्रेलर और वैध स्ट्रीमिंग प्लेटफॉर्म के लिंक ही इस्तेमाल करें।</div>
+</main>
+<footer>© 2026 Tomar Movies · एक स्वतंत्र मूवी डिस्कवरी वेबसाइट</footer>
+<script>
+const search=document.getElementById('search');let category='all';
+function filterMovies(){const q=search.value.trim().toLowerCase();let count=0;document.querySelectorAll('.card').forEach(card=>{const ok=(category==='all'||card.dataset.cat===category)&&card.dataset.title.toLowerCase().includes(q);card.style.display=ok?'':'none';if(ok)count++;});document.getElementById('empty').style.display=count?'none':'block';}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');category=btn.dataset.cat;filterMovies();}));
+search.addEventListener('input',filterMovies);
+</script>
+</body>
+</html>
