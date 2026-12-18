@@ -1,76 +1,96 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="नई फिल्मों की जानकारी, ट्रेलर और आधिकारिक देखने के विकल्प एक जगह।">
-<title>MovieDekho — Movies & Trailers</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOMAR MOVIES</title>
 <style>
-:root{--bg:#090d18;--panel:#121a2b;--muted:#aab4c8;--accent:#ffbd45;--text:#f7f8fc}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182541 0,#090d18 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:22px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff18;position:sticky;top:0;background:#090d18eF;backdrop-filter:blur(12px);z-index:5}
-.logo{font-size:1.45rem;font-weight:900;letter-spacing:-.7px}.logo span{color:var(--accent)}nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.95rem}
-main{max-width:1100px;margin:auto;padding:38px 20px 70px}.hero{padding:38px 0 30px}.tag{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.75rem}
-h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:12px 0}.hero p{color:var(--muted);max-width:620px;line-height:1.65}
-.searchrow{display:flex;gap:10px;margin-top:24px;max-width:650px}input{min-width:0;flex:1;background:#151f33;border:1px solid #ffffff24;border-radius:12px;padding:14px 16px;color:white;font-size:1rem;outline:none}input:focus{border-color:var(--accent)}
-button,.chip{border:0;border-radius:10px;padding:12px 17px;background:var(--accent);color:#161616;font-weight:800;cursor:pointer}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 26px}.chip{background:#1a263d;color:#dce4f4;border:1px solid #ffffff1c;padding:9px 14px}.chip.active{background:var(--accent);color:#171717}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:30px 0 16px}.sectionhead h2{margin:0;font-size:1.35rem}.sectionhead small{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,#17233a,#101727);border:1px solid #ffffff15;border-radius:16px;overflow:hidden;transition:transform .2s}.card:hover{transform:translateY(-4px)}
-.poster{height:145px;display:grid;place-items:center;font-size:3.1rem;background:linear-gradient(135deg,#273d62,#422c56)}.card:nth-child(3n+2) .poster{background:linear-gradient(135deg,#5a343a,#253b5a)}.card:nth-child(3n) .poster{background:linear-gradient(135deg,#31534f,#43315b)}
-.info{padding:15px}.info h3{margin:0 0 6px;font-size:1.05rem}.meta{color:var(--muted);font-size:.85rem}.info p{color:#c2cbda;font-size:.9rem;line-height:1.45;min-height:40px}
-.links{display:flex;gap:8px;flex-wrap:wrap}.links a{font-size:.82rem;text-decoration:none;color:var(--accent);border:1px solid #ffbd4555;border-radius:8px;padding:8px 10px}
-.note{margin-top:28px;padding:16px;border-radius:12px;background:#111b2c;color:var(--muted);font-size:.88rem;line-height:1.6;border:1px solid #ffffff12}
-footer{text-align:center;padding:25px;color:#8290a8;border-top:1px solid #ffffff15;font-size:.85rem}
-.empty{color:var(--muted);padding:25px 0;display:none}
-@media(max-width:560px){header{padding:16px}nav a{margin-left:10px;font-size:.82rem}.searchrow{flex-direction:column}.searchrow button{width:100%}.hero{padding-top:25px}}
+*{box-sizing:border-box}
+body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#141827;font-size:24px;font-weight:bold}
+header span{color:#ff3455}
+.hero{padding:35px 20px;background:linear-gradient(135deg,#421b36,#142a49)}
+h1{font-size:35px}
+p{color:#c4c8d3;line-height:1.6}
+input{width:100%;padding:16px;border-radius:12px;background:#101727;color:white;border:1px solid #555;font-size:16px}
+button{padding:12px 18px;border:0;border-radius:10px;background:#ff3455;color:white;font-weight:bold}
+.filters{display:flex;gap:8px;overflow:auto;padding:15px 0}
+.filters button{background:#20283b;white-space:nowrap}
+.filters button.active{background:#ff3455}
+section{padding:15px 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#171d2c;border-radius:13px;overflow:hidden}
+.poster{height:245px;background:#26334d}
+.poster img{width:100%;height:100%;object-fit:cover}
+.info{padding:12px}
+.info h3{margin:0 0 8px}
+.info small{color:#aaa}
+.links{display:flex;gap:8px;margin-top:12px}
+.links a{font-size:12px;color:#ff8195;text-decoration:none;border:1px solid #75404b;padding:8px;border-radius:7px}
+footer{text-align:center;color:#aaa;padding:25px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="logo">Movie<span>Dekho</span></div><nav><a href="#movies">Movies</a><a href="#about">About</a></nav></header>
-<main>
-<section class="hero">
-<div class="tag">Your movie discovery hub</div>
-<h1>अपनी अगली पसंदीदा<br>फिल्म खोजें।</h1>
-<p>फिल्मों की जानकारी, genre और ट्रेलर खोजें। फिल्म देखने के लिए आधिकारिक streaming प्लेटफॉर्म या वैध स्रोत पर जाएँ।</p>
-<div class="searchrow"><input id="search" type="search" placeholder="फिल्म का नाम खोजें..." aria-label="फिल्म खोजें"><button onclick="render()">Search</button></div>
-</section>
-<section id="movies">
-<div class="sectionhead"><h2>लोकप्रिय फिल्में</h2><small id="count"></small></div>
-<div class="filters" id="filters">
-<button class="chip active" data-filter="सभी">सभी</button>
-<button class="chip" data-filter="Action">Action</button>
-<button class="chip" data-filter="Comedy">Comedy</button>
-<button class="chip" data-filter="Drama">Drama</button>
-<button class="chip" data-filter="Sci-Fi">Sci-Fi</button>
+<header>TOMAR <span>MOVIES</span></header>
+<div class="hero">
+<p style="color:#ff8295;letter-spacing:3px">DISCOVER • WATCH • ENJOY</p>
+<h1>अपनी पसंदीदा फिल्म खोजें</h1>
+<p>नई फिल्मों के पोस्टर, जानकारी और आधिकारिक ट्रेलर एक ही जगह।</p>
+<input id="search" placeholder="फिल्म का नाम खोजें..." oninput="showMovies()">
 </div>
-<div class="grid" id="grid"></div><div class="empty" id="empty">कोई फिल्म नहीं मिली। दूसरा नाम खोजें।</div>
+<section>
+<h2>लोकप्रिय फिल्में</h2>
+<div class="filters">
+<button class="active" onclick="choose('सभी',this)">सभी</button>
+<button onclick="choose('बॉलीवुड',this)">बॉलीवुड</button>
+<button onclick="choose('हॉलीवुड',this)">हॉलीवुड</button>
+<button onclick="choose('साउथ',this)">साउथ</button>
+</div>
+<div class="grid" id="movies"></div>
 </section>
-<section id="about" class="note"><strong>ध्यान दें:</strong> यह एक movie discovery वेबसाइट का starter version है। यहाँ फिल्में या copyrighted वीडियो होस्ट नहीं किए जाते। “Trailer” YouTube पर खोज खोलता है और “Where to watch” आधिकारिक उपलब्धता खोजने में मदद करता है।</section>
-</main>
-<footer>© <span id="year"></span> MovieDekho · Made for movie lovers</footer>
+<footer>© 2026 TOMAR MOVIES</footer>
 <script>
-const movies=[
- {name:"दंगल",year:2016,genre:"Drama",emoji:"🥇",desc:"एक पिता और उसकी बेटियों की प्रेरणादायक कहानी।"},
- {name:"3 Idiots",year:2009,genre:"Comedy",emoji:"🎓",desc:"दोस्ती, पढ़ाई और अपने सपनों को खोजने की कहानी।"},
- {name:"Inception",year:2010,genre:"Sci-Fi",emoji:"🌌",desc:"सपनों की दुनिया में घूमती एक mind-bending कहानी।"},
- {name:"पठान",year:2023,genre:"Action",emoji:"🔥",desc:"एक्शन और जासूसी से भरपूर मनोरंजक फिल्म।"},
- {name:"छिछोरे",year:2019,genre:"Comedy",emoji:"🎒",desc:"दोस्ती, कॉलेज और जिंदगी से जुड़ी कहानी।"},
- {name:"Interstellar",year:2014,genre:"Sci-Fi",emoji:"🚀",desc:"अंतरिक्ष और समय के पार एक भावनात्मक सफर।"},
- {name:"बजरंगी भाईजान",year:2015,genre:"Drama",emoji:"❤️",desc:"इंसानियत और मदद की भावना पर आधारित फिल्म।"},
- {name:"दृश्यम",year:2015,genre:"Drama",emoji:"🕵️",desc:"रहस्य और suspense से भरी कहानी।"}
+const data=[
+["Dangal","2016","बॉलीवुड","https://upload.wikimedia.org/wikipedia/en/9/99/Dangal_Poster.jpg"],
+["3 Idiots","2009","बॉलीवुड","https://upload.wikimedia.org/wikipedia/en/d/df/3_idiots_poster.jpg"],
+["Pathaan","2023","बॉलीवुड","https://upload.wikimedia.org/wikipedia/en/c/c3/Pathaan_film_poster.jpg"],
+["Bajrangi Bhaijaan","2015","बॉलीवुड","https://upload.wikimedia.org/wikipedia/en/d/dd/Bajrangi_Bhaijaan_Poster.jpg"],
+["Inception","2010","हॉलीवुड","https://upload.wikimedia.org/wikipedia/en/7/7f/Inception_ver3.jpg"],
+["Interstellar","2014","हॉलीवुड","https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg"],
+["Spider-Man No Way Home","2021","हॉलीवुड","https://upload.wikimedia.org/wikipedia/en/0/00/Spider-Man_No_Way_Home_poster.jpg"],
+["The Batman","2022","हॉलीवुड","https://upload.wikimedia.org/wikipedia/en/8/82/The_Batman_poster.jpg"],
+["KGF Chapter 2","2022","साउथ","https://upload.wikimedia.org/wikipedia/en/d/d0/K.G.F_Chapter_2.jpg"],
+["RRR","2022","साउथ","https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg"],
+["Pushpa 2","2024","साउथ","https://upload.wikimedia.org/wikipedia/en/1/1f/Pushpa_2-_The_Rule.jpg"],
+["Baahubali 2","2017","साउथ","https://upload.wikimedia.org/wikipedia/en/f/f9/Baahubali_the_Conclusion.jpg"]
 ];
-let active="सभी";
-function render(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const list=movies.filter(m=>(active==="सभी"||m.genre===active)&&(m.name.toLowerCase().includes(q)||m.genre.toLowerCase().includes(q)||String(m.year).includes(q)));
- document.getElementById("count").textContent=list.length+" फिल्में";
- document.getElementById("empty").style.display=list.length?"none":"block";
- document.getElementById("grid").innerHTML=list.map(m=>`<article class="card"><div class="poster" aria-hidden="true">${m.emoji}</div><div class="info"><h3>${m.name}</h3><div class="meta">${m.year} · ${m.genre}</div><p>${m.desc}</p><div class="links"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(m.name+' official trailer')}">Trailer ↗</a><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(m.name+' official streaming where to watch India')}">Where to watch ↗</a></div></div></article>`).join("");
+let category="सभी";
+function choose(c,b){
+category=c;
+document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+showMovies();
 }
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".chip.active").classList.remove("active");b.classList.add("active");active=b.dataset.filter;render()}));
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("year").textContent=new Date().getFullYear();render();
+function showMovies(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=data.filter(m=>(category==="सभी"||m[2]===category)&&m[0].toLowerCase().includes(q));
+document.getElementById("movies").innerHTML=list.map(m=>`
+<div class="card">
+<div class="poster"><img src="${m[3]}" alt="${m[0]} poster" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='#34415e'"></div>
+<div class="info">
+<h3>${m[0]}</h3>
+<small>${m[1]} • ${m[2]}</small>
+<div class="links">
+<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(m[0]+' official trailer')}">ट्रेलर ↗</a>
+<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(m[0]+' where to watch legally India')}">कहाँ देखें ↗</a>
+</div>
+</div>
+</div>`).join("");
+}
+showMovies();
 </script>
-</body></html>
+</body>
+</html>
+
